@@ -1,0 +1,4 @@
+# 原生工具插件：直接通过 WebSocket 连接斗地主服务端，不依赖 MCP。
+- insert:
+    - id: dsh-plugin-ddz
+      name: dsh-plugin-ddz
