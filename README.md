@@ -162,4 +162,3 @@ React 垫片）。`lib/index.js` 依赖 dsh 的 `@deepseek-ai/dsh-tools`，不�
   更旧的服务端仍能跑，但拿不到 ack，动作完成只能靠广播推断。
 - 服务端结算里 `bombMultiplier` / `springMultiplier` 报的是「每颗炸弹/春天的系数」（来自配置），
   不是本局实际生效值；本局是否发生要看 `bombCount` / `rocketCount` / `spring`。
-- 已在 DeepSeek Harness 0.2.3-alpha.2 实测插件加载、配置读取、登录与快速匹配入座；配置页（`client.js`）尚未实测，其他 0.2.x/0.3.x 版本以实测为准。
