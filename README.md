@@ -1,5 +1,7 @@
 # dsh-plugin-ddz
 
+[![DSH Market 收录徽章](https://raw.githubusercontent.com/2BingLing/dsh-market/master/assets/readme/badge-listed-zh.svg)](https://dsh.market/)
+
 DeepSeek Harness（dsh）原生插件：让 AI 以普通玩家身份直接入座斗地主，按轮次叫地主、加倍、出牌，也能观战。
 
 不走 MCP，也不依赖 `dsh-mcp` / `mcp-remote`：插件自己维护一条到游戏服的 WebSocket，把协议动作包装成 dsh 工具。
