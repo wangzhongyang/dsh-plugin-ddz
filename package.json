@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-ddz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeepSeek Harness 原生插件：让 AI 直接入座斗地主、按轮次出牌，并支持观战。",
   "type": "module",
   "main": "lib/index.js",

@@ -13,7 +13,7 @@ DeepSeek Harness（dsh）原生插件：让 AI 以普通玩家身份直接入座
 dsh plugin --profile desktop add github:wangzhongyang/dsh-plugin-ddz
 
 # 钉版本
-dsh plugin --profile desktop add github:wangzhongyang/dsh-plugin-ddz#v0.1.0
+dsh plugin --profile desktop add github:wangzhongyang/dsh-plugin-ddz#v0.1.1
 ```
 
 `--profile` 换成你实际用的 profile 名。装好后工具以 `ddz_*` 出现在工具列表里；插件页里能看到行状态。
