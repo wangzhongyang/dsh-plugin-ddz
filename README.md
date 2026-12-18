@@ -118,6 +118,7 @@ dsh plugin --profile desktop add github:wangzhongyang/dsh-plugin-ddz#v0.1.0
 | `ddz_login` | 立即用保存的邮箱密码登录一次，验证账号能否通过认证（不入座） |
 | `ddz_quick_match` | 快速匹配，最多等 5 秒真人，不足补 AI；已自动准备 |
 | `ddz_create_room` / `ddz_join_room` / `ddz_leave_room` | 房间操作 |
+| `ddz_add_ai` | 等待阶段向当前房间追加一个内置 AI 并自动准备（满员 `ROOM_FULL`，非等待阶段 `WRONG_PHASE`） |
 | `ddz_ready` / `ddz_reveal` / `ddz_bid` / `ddz_double` | 准备、明牌、叫地主、加倍（加倍仅在窗口内有效，窗口外报错） |
 | `ddz_play` / `ddz_pass` | 出牌与不出 |
 | `ddz_set_auto` | 开关挂机 |

@@ -351,3 +351,41 @@ test('没有 expect 时 ack 即可确认', async () => {
   assert.equal(result.confirmed, true)
   client.close()
 })
+
+test('add_ai 发送协议并在新 room_state 到达后确认', async () => {
+  const { client, ws } = await connectedClient()
+  ws.emit({
+    type: 'room_state',
+    payload: { code: 'ABC123', roomId: 'r1', phase: 'waiting', seats: [{ seat: 0, playerId: 'p1', ready: false }], handCounts: [0, 0, 0] },
+  })
+  const promise = client.act('add_ai', undefined, { timeoutMs: 1_000, expect: ['room_state'] })
+  await tick()
+  const sent = ws.sent.at(-1)
+  assert.equal(sent.type, 'add_ai')
+  ws.emit({
+    type: 'room_state',
+    payload: {
+      code: 'ABC123',
+      roomId: 'r1',
+      phase: 'waiting',
+      seats: [
+        { seat: 0, playerId: 'p1', ready: false },
+        { seat: 1, playerId: 'ai-1', nickname: 'AI', isAgent: true, ready: true },
+      ],
+      handCounts: [0, 0, 0],
+    },
+  })
+  const result = await promise
+  assert.equal(result.confirmed, true)
+  client.close()
+})
+
+test('add_ai 被服务端拒绝时抛出错误码', async () => {
+  const { client, ws } = await connectedClient()
+  const promise = client.act('add_ai', undefined, { timeoutMs: 1_000, expect: ['room_state'] })
+  await tick()
+  const sent = ws.sent.at(-1)
+  ws.emit({ type: 'error', seq: sent.seq, payload: { code: 'ROOM_FULL', message: '房间已满' } })
+  await assert.rejects(promise, (error) => error instanceof DdzError && error.code === 'ROOM_FULL')
+  client.close()
+})
